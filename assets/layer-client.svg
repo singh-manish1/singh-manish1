@@ -3,7 +3,7 @@
 <style>.cursor{animation:cur 5s ease-in-out infinite}@keyframes cur{0%{transform:translate(880px,138px)}30%,45%{transform:translate(1078px,108px)}100%{transform:translate(1078px,108px)}}
 .btn{transform-box:fill-box;transform-origin:center;animation:btn 5s linear infinite}@keyframes btn{0%,32%{transform:scale(1)}35%{transform:scale(.92)}39%,100%{transform:scale(1)}}
 .sk{transform-box:fill-box;transform-origin:left;animation:sk 5s ease-out infinite}@keyframes sk{0%,36%{transform:scaleX(0);opacity:.6}58%{transform:scaleX(1);opacity:.6}62%,100%{opacity:0;transform:scaleX(1)}}
-.ok{opacity:0;animation:okk 5s linear infinite}@keyframes okk{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+.ok{opacity:0;animation:okk 5s linear infinite}@keyframes okk{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important;animation-delay:-4s!important}}</style>
 <defs><clipPath id="clip"><rect width="1200" height="150" rx="16"/></clipPath></defs>
 <g clip-path="url(#clip)"><rect width="1200" height="150" fill="#A9B66E"/>
 <text x="48" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" fill="#1C2433">Client</text>
