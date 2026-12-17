@@ -5,7 +5,7 @@
 .old{animation:old 5.2s linear infinite}@keyframes old{0%,45%{opacity:1}48%,96%{opacity:0}100%{opacity:1}}
 .new{opacity:0;animation:nw 5.2s linear infinite}@keyframes nw{0%,45%{opacity:0}48%,96%{opacity:1}100%{opacity:0}}
 .sql1{opacity:0;animation:s1 5.2s linear infinite}@keyframes s1{0%,15%{opacity:0}20%,45%{opacity:1}48%,100%{opacity:0}}
-.sql2{opacity:0;animation:s2 5.2s linear infinite}@keyframes s2{0%,46%{opacity:0}50%,75%{opacity:1}80%,100%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+.sql2{opacity:0;animation:s2 5.2s linear infinite}@keyframes s2{0%,46%{opacity:0}50%,75%{opacity:1}80%,100%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important;animation-delay:-2.9s!important}}</style>
 <defs><clipPath id="clip"><rect width="1200" height="150" rx="16"/></clipPath></defs>
 <g clip-path="url(#clip)"><rect width="1200" height="150" fill="#5E6E7B"/>
 <text x="48" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" fill="#fff">Data</text>

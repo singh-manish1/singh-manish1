@@ -2,7 +2,7 @@
 <title id="t">API layer</title><desc id="d">API layer. A POST request travels from the client to the API, passes validation and 201 Created travels back.</desc>
 <style>.req{opacity:0;animation:req 4.4s ease-in-out infinite}@keyframes req{0%{opacity:0;transform:translateX(0)}5%{opacity:1}35%{opacity:1;transform:translateX(130px)}38%,100%{opacity:0;transform:translateX(130px)}}
 .chk{opacity:0;animation:chk 4.4s linear infinite}@keyframes chk{0%,36%{opacity:0}40%,58%{opacity:1}62%,100%{opacity:0}}
-.res{opacity:0;animation:res 4.4s ease-in-out infinite}@keyframes res{0%,56%{opacity:0;transform:translateX(0)}60%{opacity:1}90%{opacity:1;transform:translateX(-130px)}95%,100%{opacity:0;transform:translateX(-130px)}}@media (prefers-reduced-motion: reduce){*{animation:none!important}}</style>
+.res{opacity:0;animation:res 4.4s ease-in-out infinite}@keyframes res{0%,56%{opacity:0;transform:translateX(0)}60%{opacity:1}90%{opacity:1;transform:translateX(-130px)}95%,100%{opacity:0;transform:translateX(-130px)}}@media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important;animation-delay:-3.3s!important}}</style>
 <defs><clipPath id="clip"><rect width="1200" height="150" rx="16"/></clipPath></defs>
 <g clip-path="url(#clip)"><rect width="1200" height="150" fill="#E0AE4C"/>
 <text x="48" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-style="italic" fill="#1C2433">API</text>

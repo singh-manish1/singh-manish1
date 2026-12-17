@@ -16,10 +16,12 @@ const SANS = `-apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif`;
 const SERIF = `Georgia, 'Times New Roman', serif`;
 const MONO = `ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const REDUCED = `@media (prefers-reduced-motion: reduce){*{animation:none!important}}`;
-const frame = (W, H, body, { title, desc, style = "", bg = C.paper, r = 20 }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
+// With reduced motion, scenes that reveal content over time hold one finished frame
+// (`still`, in seconds); dropping their animation would leave that content hidden.
+const reduced = (still) => `@media (prefers-reduced-motion: reduce){*{${still === undefined ? "animation:none!important" : `animation-play-state:paused!important;animation-delay:-${still}s!important`}}}`;
+const frame = (W, H, body, { title, desc, style = "", still, bg = C.paper, r = 20 }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
 <title id="t">${esc(title)}</title><desc id="d">${esc(desc)}</desc>
-${style ? `<style>${style}${REDUCED}</style>` : ""}
+${style ? `<style>${style}${reduced(still)}</style>` : ""}
 <defs><clipPath id="clip"><rect width="${W}" height="${H}" rx="${r}"/></clipPath></defs>
 <g clip-path="url(#clip)"><rect width="${W}" height="${H}" fill="${bg}"/>
 ${body}
@@ -140,18 +142,18 @@ function hero() {
   body += `<text x="60" y="466" font-family="${SANS}" font-size="15" fill="${C.ink}">Scroll down and open any layer of the stack. Everything opens right here on the page.</text>`;
   const style = tl.css() + `.pk{opacity:0;animation:pk ${P}s linear infinite}@keyframes pk{0%,${p0}%{opacity:0;transform:translateX(0)}${(p0 + 0.5).toFixed(2)}%{opacity:1}${p1}%{opacity:1;transform:translateX(46px)}${p2}%,100%{opacity:0;transform:translateX(46px)}}
 .cur{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}`;
-  return frame(W, H, body, { title: "Manish Singh, full stack engineer", desc: "An HTTP request for Manish Singh and its 200 OK JSON response: full stack engineer; client React, Next.js, React Native; server Node.js, REST, tRPC, Server Actions; data PostgreSQL, Prisma, Drizzle; now Software Engineer at Appbrew.", style, bg: C.sky });
+  return frame(W, H, body, { title: "Manish Singh, full stack engineer", desc: "An HTTP request for Manish Singh and its 200 OK JSON response: full stack engineer; client React, Next.js, React Native; server Node.js, REST, tRPC, Server Actions; data PostgreSQL, Prisma, Drizzle; now Software Engineer at Appbrew.", style, still: 9, bg: C.sky });
 }
 
 // ---------- layer banners (the <summary> of each expandable layer) ----------
 function banner({ name, line, fill, text, scene, desc }) {
   const W = 1200, H = 150;
-  const { body: sceneBody, style } = scene();
+  const { body: sceneBody, style, still } = scene();
   const body = `<text x="48" y="66" font-family="${SERIF}" font-size="34" font-style="italic" fill="${text}">${name}</text>
 <text x="50" y="98" font-family="${SANS}" font-size="16" fill="${text}" opacity=".9">${esc(line)}</text>
 <text x="50" y="128" font-family="${SANS}" font-size="13" fill="${text}" opacity=".65">Click to open</text>
 ${sceneBody}`;
-  return frame(W, H, body, { title: `${name} layer`, desc, style, bg: fill, r: 16 });
+  return frame(W, H, body, { title: `${name} layer`, desc, style, still, bg: fill, r: 16 });
 }
 
 const scenes = {
@@ -170,7 +172,7 @@ const scenes = {
 .btn{transform-box:fill-box;transform-origin:center;animation:btn ${P}s linear infinite}@keyframes btn{0%,32%{transform:scale(1)}35%{transform:scale(.92)}39%,100%{transform:scale(1)}}
 .sk{transform-box:fill-box;transform-origin:left;animation:sk ${P}s ease-out infinite}@keyframes sk{0%,36%{transform:scaleX(0);opacity:.6}58%{transform:scaleX(1);opacity:.6}62%,100%{opacity:0;transform:scaleX(1)}}
 .ok{opacity:0;animation:okk ${P}s linear infinite}@keyframes okk{0%,62%{opacity:0}66%,94%{opacity:1}100%{opacity:0}}`;
-    return { body, style };
+    return { body, style, still: 4 };
   },
   api() {
     const P = 4.4, y = 75;
@@ -185,7 +187,7 @@ const scenes = {
     const style = `.req{opacity:0;animation:req ${P}s ease-in-out infinite}@keyframes req{0%{opacity:0;transform:translateX(0)}5%{opacity:1}35%{opacity:1;transform:translateX(130px)}38%,100%{opacity:0;transform:translateX(130px)}}
 .chk{opacity:0;animation:chk ${P}s linear infinite}@keyframes chk{0%,36%{opacity:0}40%,58%{opacity:1}62%,100%{opacity:0}}
 .res{opacity:0;animation:res ${P}s ease-in-out infinite}@keyframes res{0%,56%{opacity:0;transform:translateX(0)}60%{opacity:1}90%{opacity:1;transform:translateX(-130px)}95%,100%{opacity:0;transform:translateX(-130px)}}`;
-    return { body, style };
+    return { body, style, still: 3.3 };
   },
   data() {
     const P = 5.2, x = 790, y = 16, cw = [70, 150, 90], rh = 22;
@@ -213,7 +215,7 @@ const scenes = {
 .new{opacity:0;animation:nw ${P}s linear infinite}@keyframes nw{0%,45%{opacity:0}48%,96%{opacity:1}100%{opacity:0}}
 .sql1{opacity:0;animation:s1 ${P}s linear infinite}@keyframes s1{0%,15%{opacity:0}20%,45%{opacity:1}48%,100%{opacity:0}}
 .sql2{opacity:0;animation:s2 ${P}s linear infinite}@keyframes s2{0%,46%{opacity:0}50%,75%{opacity:1}80%,100%{opacity:0}}`;
-    return { body, style };
+    return { body, style, still: 2.9 };
   },
   ops() {
     const P = 5, steps = ["lint", "test", "build", "deploy"], x0 = 760, y = 60;
@@ -229,7 +231,7 @@ const scenes = {
     });
     body += `<text class="done" x="${x0}" y="${y + 66}" font-family="${SANS}" font-size="14" fill="#fff">All checks passed. Shipped.</text>`;
     style += `.done{opacity:0;animation:dn ${P}s linear infinite}@keyframes dn{0%,${8 + 3 * 18 + 6}%{opacity:0}${8 + 3 * 18 + 10}%,90%{opacity:1}96%,100%{opacity:0}}`;
-    return { body, style };
+    return { body, style, still: 4 };
   },
 };
 
